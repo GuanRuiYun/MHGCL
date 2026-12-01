@@ -1,0 +1,55 @@
+seed: 2021
+gpu: True
+cuda: 0
+dataset:
+  name: qm9_mu
+  data_path: 'data/mol/qm9'
+  split_type: random    # 'random', 'scaffold_balanced'
+  max_data_size: 200000
+  split_sizes: [0.8, 0.1, 0.1]
+  dataset_type: regression  # 'classification', 'regression', 'multiclass'
+  metric: mae   # 'auc', 'prc-auc', 'rmse', 'mae', 'mse', 'r2', 'accuracy', 'cross_entropy'
+  multiclass_num_classes: 1
+train:
+  epochs: 120
+  show_individual_scores: False
+  batch_size: 512
+  save_path: 'checkpoints/pretrain'
+  num_worker: 8
+  task_type: '3D'     # '2D', '3D'
+  use_geometric: True
+  CL_similarity_metric: 'EBM_dot_prod'    # 'EBM_dot_prod' or 'InfoNCE_dot_prod'
+  CL_neg_samples: 1
+  normalize: True
+  T: 0.1
+model:
+  emb_dim: 128
+  hidden_dim: 256
+  node_dropout: 0.1
+  edge_dropout: 0.1
+  num_layers: 6
+  mlp_act: ReLU
+  ffn_act: GELU
+  att_act: SiLU
+  act: SiLU
+  conv: 'HGCN'
+  num_heads: 8
+  cutoff_max: 5
+  cutoff_min: 0
+  l_max: 2
+  num_rbf: 32
+  max_z: 100
+  max_num_neighbors: 32
+  trainable_vecnorm: False
+  vecnorm_type: 'max_min'
+  frag_dim: 194
+  alpha: 0.1
+gt:
+  hidden_dim: 256
+  edge_type: 6
+optim:
+  init_lr: 0.0001
+  max_lr: 0.001
+  final_lr: 0.0001
+  num_lrs: 1
+  warmup_epochs: 2.0
